@@ -16,6 +16,9 @@ against the run it claims to come from. 504 trials (3 cases × 24 dialogues × 3
 | [English](https://github.com/hirtanak/simkivo/wiki/Conversational-CAE-Benchmark-Report-EN) | [EN PDF](files/conversational-cae-benchmark-core-ja-r3.en.pdf) |
 | [日本語](https://github.com/hirtanak/simkivo/wiki/Conversational-CAE-Benchmark-Report-JA) | [JA PDF](files/conversational-cae-benchmark-core-ja-r3.ja.pdf) |
 
+**Follow-up / 続編:** [Local LLM upgrade on a Mac Studio](Local-LLM-Upgrade-Benchmark) — newer local models (Qwen4 and
+others) on the same suite, in Japanese and English. 新しいローカルモデル（Qwen4 など）を同じスイートで、日本語と英語で評価。
+
 ![](images/radar-axes.en.svg)
 
 ## Results / 結果
