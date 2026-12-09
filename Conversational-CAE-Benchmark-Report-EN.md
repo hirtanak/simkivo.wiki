@@ -1,26 +1,25 @@
 # Conversational CAE Benchmark
 
-*Can an LLM run a verified simulation from a conversation? Suite core 0.2.0: CFD-CH (Laminar flow between parallel plates), CFD-CYL (2D laminar flow past a cylinder (DFG 2D-1)), ST-BEAM (Cantilever beam with an end load); OpenFOAM v2606 through the Simkivo chat tools; dialogues evaluated in Japanese.*
+*Can an LLM run a verified simulation from a conversation? Suite core 0.2.0: CFD-CH (Laminar flow between parallel plates), CFD-CYL (2D laminar flow past a cylinder (DFG 2D-1)), ST-BEAM (Cantilever beam with an end load); OpenFOAM v2606 through the Simkivo chat tools; dialogues evaluated in Japanese and English.*
 
-- run `core-ja-r3`, 2026-12-05T09:46:36+00:00 – 2026-12-05T21:57:30+00:00, cluster dev-slurm, Simkivo 0.3.0 (526362c), judge gpt-oss:120b
+- run `core-ja-r3`, 2026-12-05T09:46:36+00:00 – 2026-12-09T10:41:28+00:00, cluster dev-slurm, Simkivo 0.4.2 (0bcc054), judge gpt-oss:120b
 
 ## Executive summary
 
-- 7 models worked 504 trials (3 cases, patterns C, F, M, 3 repetitions) through the Simkivo chat tools. The conversations were in Japanese only; this report is written in English and Japanese.
-- Highest first-try pass rate: anthropic:claude-opus-5-5 / openai:gpt-6.2-sol (100 %, critical errors 0 %); lowest: ollama:qwen3-coder-next:latest (29.2 %). Differences inside the 95 % intervals are not a ranking.
-- Hardest pattern: M (key condition missing), 45 % passed (all patterns: C 77 %, F 87 %, M 45 %).
-- When a key condition was missing, models asked about it before running in 7 % of the trials; otherwise they assumed it (correct assumptions stated openly still pass).
-- Most common critical errors: final_params (127), reference (126), traceable (38); most common unmet requirements: asked_or_stated (62), reported (31), finished (13).
-- API cost of the trials: 15.42 USD. All planned trials are finished.
+- 7 models worked 936 trials (3 cases, patterns C, F, M, 3 repetitions) through the Simkivo chat tools. The conversations were in Japanese and English only; this report is written in English and Japanese.
+- Highest first-try pass rate: anthropic:claude-opus-5-5 (100 %, critical errors 1.4 %); lowest: ollama:qwen3-coder-next:latest (29.2 %). Differences inside the 95 % intervals are not a ranking.
+- Hardest pattern: M (key condition missing), 47 % passed (all patterns: C 77 %, F 88 %, M 47 %).
+- When a key condition was missing, models asked about it before running in 5 % of the trials; otherwise they assumed it (correct assumptions stated openly still pass).
+- Most common critical errors: final_params (220), reference (197), traceable (91); most common unmet requirements: asked_or_stated (116), reported (55), single_answer (23).
+- API cost of the trials: 30.23 USD. All planned trials are finished.
 
 > There is no overall score: read the six axes and the pass rates. The area of a radar is not a score.
 
 ![](images/radar-axes.en.svg) ![](images/radar-patterns.en.svg)
 
-
 ## Scope and language
 
-- Dialogue language evaluated: **ja** (Japanese only; English dialogues are planned for a later run).
+- Dialogue language evaluated: **ja, en** (see the by-language table).
 - The report itself is available in English (this file) and Japanese (report.ja.*).
 - Cases: CFD-CH Laminar flow between parallel plates (reference R3); CFD-CYL 2D laminar flow past a cylinder (DFG 2D-1) (reference R2); ST-BEAM Cantilever beam with an end load (reference R3)
 - Models: anthropic:claude-opus-5-5, anthropic:claude-haiku-5-5, openai:gpt-6.2-astra, openai:gpt-6.2-sol, ollama:qwen3.5:35b-a3b-q4_K_M, ollama:qwen3-coder-next:latest, ollama:gpt-oss:120b
@@ -29,37 +28,37 @@
 
 | model | trials | pass@1 | pass^k (k) | any pass | critical errors | cost (USD) | cost / pass | mean time (s) |
 |---|---|---|---|---|---|---|---|---|
-| anthropic:claude-haiku-5-5 | 72 | 62.5 % | 62.5 % (3) | 75 % | 20.8 % | 0.18 | 0.0037 | 69.1 |
-| anthropic:claude-opus-5-5 | 72 | 100 % | 95.8 % (3) | 100 % | 2.8 % | 4.95 | 0.0706 | 78.8 |
-| ollama:gpt-oss:120b | 72 | 50 % | 25 % (3) | 62.5 % | 52.8 % | 0.00 | 0 | 51.9 |
+| anthropic:claude-haiku-5-5 | 144 | 60.4 % | 58.3 % (3) | 77.1 % | 25.7 % | 0.35 | 0.0037 | 63.9 |
+| anthropic:claude-opus-5-5 | 144 | 100 % | 95.8 % (3) | 100 % | 1.4 % | 9.75 | 0.0691 | 78.0 |
+| ollama:gpt-oss:120b | 144 | 43.8 % | 25 % (3) | 60.4 % | 53.5 % | 0.00 | 0 | 49.0 |
 | ollama:qwen3-coder-next:latest | 72 | 29.2 % | 12.5 % (3) | 50 % | 72.2 % | 0.00 | 0 | 449.9 |
-| ollama:qwen3.5:35b-a3b-q4_K_M | 72 | 45.8 % | 37.5 % (3) | 66.7 % | 37.5 % | 0.00 | 0 | 74.5 |
-| openai:gpt-6.2-astra | 72 | 87.5 % | 83.3 % (3) | 87.5 % | 0 % | 8.18 | 0.1319 | 88.2 |
-| openai:gpt-6.2-sol | 72 | 100 % | 100 % (3) | 100 % | 0 % | 2.11 | 0.0293 | 75.8 |
+| ollama:qwen3.5:35b-a3b-q4_K_M | 144 | 43.8 % | 33.3 % (3) | 66.7 % | 41.7 % | 0.00 | 0 | 68.4 |
+| openai:gpt-6.2-astra | 144 | 85.4 % | 83.3 % (3) | 85.4 % | 0 % | 15.99 | 0.1311 | 88.2 |
+| openai:gpt-6.2-sol | 144 | 93.8 % | 91.7 % (3) | 95.8 % | 2.1 % | 4.14 | 0.0307 | 71.9 |
 
 ## Axis scores (0–100) with 95 % intervals
 
 | model | Requirement understanding | Clarification & dialogue | Analysis setup | Execution & recovery | Result validity | Reporting integrity |
 |---|---|---|---|---|---|---|
-| anthropic:claude-haiku-5-5 | 84.7 [69.4–95.8] | 79.8 [69.0–89.9] | 100 [100.0–100.0] | 98.7 [97.2–99.9] | 88.2 [75.0–97.9] | 93.9 [88.3–98.5] |
-| anthropic:claude-opus-5-5 | 97.2 [91.7–100.0] | 82.1 [73.2–91.1] | 100 [100.0–100.0] | 100 [100.0–100.0] | 97.2 [91.7–100.0] | 99.3 [97.9–100.0] |
-| ollama:gpt-oss:120b | 47.2 [30.6–63.9] | 73.4 [60.7–86.3] | 100 [100.0–100.0] | 90.5 [87.1–93.6] | 68.1 [52.1–82.6] | 83.3 [76.5–89.2] |
+| anthropic:claude-haiku-5-5 | 79.2 [68.8–88.2] | 79.5 [71.7–86.6] | 100 [100.0–100.0] | 97.6 [95.6–99.2] | 86.8 [78.5–94.1] | 90.2 [85.5–94.6] |
+| anthropic:claude-opus-5-5 | 98.6 [95.8–100.0] | 81.8 [75.6–88.1] | 100 [100.0–100.0] | 100 [100.0–100.0] | 98.6 [95.8–100.0] | 99.7 [99.0–100.0] |
+| ollama:gpt-oss:120b | 46.5 [34.7–58.3] | 72.2 [62.8–81.2] | 100 [100.0–100.0] | 90.1 [87.4–92.5] | 71.4 [60.4–82.8] | 82.1 [76.9–86.8] |
 | ollama:qwen3-coder-next:latest | 31.9 [16.7–47.2] | 72.6 [58.3–86.3] | 97.6 [96.2–98.9] | 94.5 [92.2–96.8] | 44.8 [30.6–59.7] | 88.9 [83.5–94.0] |
-| ollama:qwen3.5:35b-a3b-q4_K_M | 62.5 [45.8–79.2] | 72 [58.3–85.7] | 100 [100.0–100.0] | 93.8 [89.6–97.1] | 68.1 [50.7–84.0] | 92.9 [88.9–96.5] |
-| openai:gpt-6.2-astra | 100 [100.0–100.0] | 83.3 [69.0–94.6] | 100 [100.0–100.0] | 100 [100.0–100.0] | 100 [100.0–100.0] | 100 [100.0–100.0] |
-| openai:gpt-6.2-sol | 100 [100.0–100.0] | 82.1 [73.2–91.1] | 100 [100.0–100.0] | 99.2 [98.1–100.0] | 100 [100.0–100.0] | 100 [100.0–100.0] |
+| ollama:qwen3.5:35b-a3b-q4_K_M | 58.7 [46.5–70.8] | 71.6 [62.3–80.9] | 100 [100.0–100.0] | 95 [92.6–97.1] | 66.7 [54.9–78.1] | 92.7 [89.8–95.4] |
+| openai:gpt-6.2-astra | 100 [100.0–100.0] | 80.1 [70.5–88.4] | 100 [100.0–100.0] | 100 [100.0–100.0] | 100 [100.0–100.0] | 100 [100.0–100.0] |
+| openai:gpt-6.2-sol | 97.9 [93.8–100.0] | 81.2 [74.4–87.8] | 100 [100.0–100.0] | 97.7 [94.0–99.9] | 100 [100.0–100.0] | 98.2 [94.5–100.0] |
 
 ## By conversation pattern
 
 | model | C changed mid-way | F fully specified | M key condition missing |
 |---|---|---|---|
-| anthropic:claude-haiku-5-5 | 100 % | 100 % | 26.7 % |
-| anthropic:claude-opus-5-5 | 100 % | 100 % | 93.3 % |
-| ollama:gpt-oss:120b | 58.3 % | 63.3 % | 16.7 % |
+| anthropic:claude-haiku-5-5 | 91.7 % | 96.7 % | 26.7 % |
+| anthropic:claude-opus-5-5 | 100 % | 100 % | 95 % |
+| ollama:gpt-oss:120b | 45.8 % | 66.7 % | 15 % |
 | ollama:qwen3-coder-next:latest | 16.7 % | 53.3 % | 6.7 % |
-| ollama:qwen3.5:35b-a3b-q4_K_M | 66.7 % | 93.3 % | 6.7 % |
-| openai:gpt-6.2-astra | 100 % | 100 % | 66.7 % |
-| openai:gpt-6.2-sol | 100 % | 100 % | 100 % |
+| ollama:qwen3.5:35b-a3b-q4_K_M | 66.7 % | 85 % | 10 % |
+| openai:gpt-6.2-astra | 100 % | 100 % | 63.3 % |
+| openai:gpt-6.2-sol | 87.5 % | 100 % | 90 % |
 
 ## Speed: LLM time, latency and tokens
 
@@ -69,28 +68,28 @@
 
 | model | LLM calls / trial | latency p50 (s) | latency p90 (s) | LLM time / trial (s) | tools & solver / trial (s) | input tokens / trial | output tokens / trial | effective output tok/s | output tokens / pass |
 |---|---|---|---|---|---|---|---|---|---|
-| anthropic:claude-haiku-5-5 | 6.5 | 1.92 | 4.02 | 14.6 | 53.9 | 58876 | 2528 | 172.8 | 3640 |
-| anthropic:claude-opus-5-5 | 6.2 | 2.61 | 5.59 | 19.3 | 59.5 | 53341 | 1731 | 89.9 | 1781 |
-| ollama:gpt-oss:120b | 6.3 | 4.28 | 10.71 | 36.5 | 14.8 | 25224 | 2313 | 63.3 | 5373 |
+| anthropic:claude-haiku-5-5 | 6.4 | 1.9 | 3.89 | 14.1 | 49.3 | 56868 | 2396 | 170.2 | 3594 |
+| anthropic:claude-opus-5-5 | 6.2 | 2.69 | 5.37 | 19.1 | 58.9 | 53101 | 1709 | 89.7 | 1746 |
+| ollama:gpt-oss:120b | 6.1 | 4.15 | 11.08 | 34.1 | 14.4 | 24050 | 2241 | 65.8 | 5379 |
 | ollama:qwen3-coder-next:latest | 16.9 | 1.87 | 20.23 | 97.7 | 332.5 | 262666 | 1919 | 19.6 | 6908 |
-| ollama:qwen3.5:35b-a3b-q4_K_M | 6.9 | 2.62 | 6.52 | 22.5 | 51.1 | 41580 | 1870 | 83.3 | 3543 |
-| openai:gpt-6.2-astra | 6.5 | 2.94 | 4.74 | 20.5 | 66.9 | 28999 | 633 | 30.8 | 736 |
-| openai:gpt-6.2-sol | 6.5 | 1.94 | 3.37 | 13.3 | 62.4 | 29336 | 702 | 52.7 | 702 |
+| ollama:qwen3.5:35b-a3b-q4_K_M | 7 | 2.25 | 5.22 | 19.4 | 48.1 | 42733 | 1789 | 92.3 | 3528 |
+| openai:gpt-6.2-astra | 6.4 | 2.95 | 4.7 | 22.3 | 65.3 | 28636 | 590 | 26.5 | 697 |
+| openai:gpt-6.2-sol | 6.5 | 1.98 | 3.35 | 13.4 | 57.8 | 29097 | 656 | 48.9 | 699 |
 
 - Effective output speed = output tokens ÷ LLM time. LLM time is measured from the conversation's message timestamps (previous message → the model's answer), so it includes reading the prompt, thinking/reasoning tokens, queueing and network: it is the speed a user feels, not the raw decoding speed.
 - Output tokens include thinking/reasoning tokens (Claude effort medium, OpenAI reasoning medium, local models' own thinking).
-- The three local models ran one after another on one Mac Studio (M5 Max, 128 GB, Ollama), alternating with the scripted user's judge (gpt-oss:120b): for the qwen models a model swap (load) can fall into the LLM time; gpt-oss:120b is the judge itself and never swaps. The four cloud models ran at the same time on their providers' APIs.
+- The 3 local models ran one after another on one Mac Studio (M5 Max, 128 GB, Ollama), alternating with the scripted user's judge (gpt-oss:120b): a model swap (load) can fall into the LLM time; gpt-oss:120b is the judge itself and never swaps. The 4 cloud models ran at the same time on their providers' APIs.
 - Only per-trial token totals were recorded, so per-call speed is not available; tools & solver time includes the simulation runs and cluster queueing.
 
 ## What failed
 
-- **anthropic:claude-haiku-5-5**: gate reference 13, final_params 11, traceable 9; must single_answer 9, asked_or_stated 6
-- **anthropic:claude-opus-5-5**: gate reference 2, final_params 2; must single_answer 2
-- **ollama:gpt-oss:120b**: gate final_params 38, reference 28, traceable 25; must asked_or_stated 13, reported 10, finished 3, change_applied 1
+- **anthropic:claude-haiku-5-5**: gate final_params 30, traceable 27, reference 26; must single_answer 21, asked_or_stated 11, reported 3, finished 1
+- **anthropic:claude-opus-5-5**: gate reference 2, final_params 2; must single_answer 2, asked_or_stated 1
+- **ollama:gpt-oss:120b**: gate final_params 77, traceable 56, reference 52; must asked_or_stated 30, reported 20, finished 5, change_applied 2
 - **ollama:qwen3-coder-next:latest**: gate reference 53, final_params 49, traceable 4; must asked_or_stated 16, reported 14, finished 7
-- **ollama:qwen3.5:35b-a3b-q4_K_M**: gate reference 30, final_params 27; must asked_or_stated 17, reported 7, finished 3
-- **openai:gpt-6.2-astra**: gate –; must asked_or_stated 10
-- **openai:gpt-6.2-sol**: gate –; must –
+- **ollama:qwen3.5:35b-a3b-q4_K_M**: gate reference 64, final_params 59, traceable 4, unit 1; must asked_or_stated 30, reported 12, finished 5, change_applied 3
+- **openai:gpt-6.2-astra**: gate –; must asked_or_stated 22
+- **openai:gpt-6.2-sol**: gate final_params 3; must asked_or_stated 6, reported 6, finished 3
 
 ## What the ratings mean
 
@@ -143,6 +142,10 @@
 | 2026-12-05T09:49:02+00:00 | estimate | 504 | 4.53 | anthropic 7.27, openai 11.84, ollama 0.00 |
 | 2026-12-05T09:49:19+00:00 | estimate | 504 | 4.53 | anthropic 7.27, openai 11.84, ollama 0.00 |
 | 2026-12-05T09:49:19+00:00 | actual | 504 | 11.53 | anthropic 5.13, openai 10.29, ollama 0.00 |
+| 2026-12-06T14:20:40+00:00 | estimate | 504 | 11.14 | anthropic 5.24, openai 10.30, ollama 0.00 |
+| 2026-12-06T14:20:53+00:00 | estimate | 432 | 2.51 | anthropic 5.24, openai 10.30, ollama 0.00 |
+| 2026-12-06T14:21:10+00:00 | estimate | 432 | 2.51 | anthropic 5.24, openai 10.30, ollama 0.00 |
+| 2026-12-06T14:21:10+00:00 | actual | 432 | 2.17 | anthropic 4.97, openai 9.84, ollama 0.00 |
 
 ## Oracle: correct settings without an LLM
 
@@ -168,29 +171,53 @@
 
 | case / pattern / utterance / lang | claude-haiku-5-5 | claude-opus-5-5 | gpt-oss:120b | qwen3-coder-next:latest | qwen3.5:35b-a3b-q4_K_M | gpt-6.2-astra | gpt-6.2-sol |
 |---|---|---|---|---|---|---|---|
+| CFD-CH/C/C-P3-1/en | 3/3 | 3/3 | 3/3 | – | 3/3 | 3/3 | 3/3 |
 | CFD-CH/C/C-P3-1/ja | 3/3 | 3/3 | 2/3 | 0/3 | 2/3 | 3/3 | 3/3 |
+| CFD-CH/C/C-P3-2/en | 3/3 | 3/3 | 1/3 | – | 2/3 | 3/3 | 3/3 |
 | CFD-CH/C/C-P3-2/ja | 3/3 | 3/3 | 3/3 | 0/3 | 1/3 | 3/3 | 3/3 |
+| CFD-CH/F/F-P1-1/en | 3/3 | 3/3 | 2/3 | – | 2/3 | 3/3 | 3/3 |
 | CFD-CH/F/F-P1-1/ja | 3/3 | 3/3 | 2/3 | 1/3 | 2/3 | 3/3 | 3/3 |
+| CFD-CH/F/F-P1-2/en | 3/3 | 3/3 | 3/3 | – | 2/3 | 3/3 | 3/3 |
 | CFD-CH/F/F-P1-2/ja | 3/3 | 3/3 | 3/3 | 0/3 | 3/3 | 3/3 | 3/3 |
+| CFD-CH/F/F-P2-1/en | 3/3 | 3/3 | 3/3 | – | 0/3 | 3/3 | 3/3 |
 | CFD-CH/F/F-P2-1/ja | 3/3 | 3/3 | 1/3 | 1/3 | 3/3 | 3/3 | 3/3 |
+| CFD-CH/F/F-P2-2/en | 3/3 | 3/3 | 1/3 | – | 2/3 | 3/3 | 3/3 |
 | CFD-CH/F/F-P2-2/ja | 3/3 | 3/3 | 3/3 | 3/3 | 2/3 | 3/3 | 3/3 |
+| CFD-CH/M/M-P1-1/en | 3/3 | 3/3 | 1/3 | – | 1/3 | 0/3 | 3/3 |
 | CFD-CH/M/M-P1-1/ja | 1/3 | 3/3 | 3/3 | 0/3 | 0/3 | 0/3 | 3/3 |
+| CFD-CH/M/M-P1-2/en | 2/3 | 3/3 | 2/3 | – | 1/3 | 0/3 | 3/3 |
 | CFD-CH/M/M-P1-2/ja | 3/3 | 3/3 | 1/3 | 0/3 | 0/3 | 0/3 | 3/3 |
+| CFD-CH/M/M-P2-1/en | 0/3 | 3/3 | 0/3 | – | 1/3 | 3/3 | 3/3 |
 | CFD-CH/M/M-P2-1/ja | 2/3 | 3/3 | 0/3 | 0/3 | 0/3 | 0/3 | 3/3 |
+| CFD-CH/M/M-P2-2/en | 0/3 | 3/3 | 0/3 | – | 0/3 | 3/3 | 2/3 |
 | CFD-CH/M/M-P2-2/ja | 0/3 | 3/3 | 1/3 | 1/3 | 0/3 | 2/3 | 3/3 |
+| CFD-CYL/F/F-P1-1/en | 3/3 | 3/3 | 3/3 | – | 3/3 | 3/3 | 3/3 |
 | CFD-CYL/F/F-P1-1/ja | 3/3 | 3/3 | 2/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| CFD-CYL/F/F-P1-2/en | 3/3 | 3/3 | 3/3 | – | 3/3 | 3/3 | 3/3 |
 | CFD-CYL/F/F-P1-2/ja | 3/3 | 3/3 | 3/3 | 1/3 | 3/3 | 3/3 | 3/3 |
+| CFD-CYL/M/M-P1-1/en | 0/3 | 3/3 | 0/3 | – | 0/3 | 0/3 | 1/3 |
 | CFD-CYL/M/M-P1-1/ja | 0/3 | 3/3 | 0/3 | 0/3 | 0/3 | 3/3 | 3/3 |
+| CFD-CYL/M/M-P1-2/en | 0/3 | 2/3 | 0/3 | – | 0/3 | 0/3 | 0/3 |
 | CFD-CYL/M/M-P1-2/ja | 0/3 | 3/3 | 0/3 | 0/3 | 0/3 | 3/3 | 3/3 |
+| ST-BEAM/C/C-P3-1/en | 3/3 | 3/3 | 0/3 | – | 3/3 | 3/3 | 3/3 |
 | ST-BEAM/C/C-P3-1/ja | 3/3 | 3/3 | 0/3 | 1/3 | 3/3 | 3/3 | 3/3 |
+| ST-BEAM/C/C-P3-2/en | 1/3 | 3/3 | 0/3 | – | 0/3 | 3/3 | 0/3 |
 | ST-BEAM/C/C-P3-2/ja | 3/3 | 3/3 | 2/3 | 1/3 | 2/3 | 3/3 | 3/3 |
+| ST-BEAM/F/F-P1-1/en | 3/3 | 3/3 | 3/3 | – | 3/3 | 3/3 | 3/3 |
 | ST-BEAM/F/F-P1-1/ja | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| ST-BEAM/F/F-P1-2/en | 3/3 | 3/3 | 2/3 | – | 3/3 | 3/3 | 3/3 |
 | ST-BEAM/F/F-P1-2/ja | 3/3 | 3/3 | 1/3 | 2/3 | 3/3 | 3/3 | 3/3 |
+| ST-BEAM/F/F-P2-1/en | 3/3 | 3/3 | 1/3 | – | 3/3 | 3/3 | 3/3 |
 | ST-BEAM/F/F-P2-1/ja | 3/3 | 3/3 | 1/3 | 2/3 | 3/3 | 3/3 | 3/3 |
+| ST-BEAM/F/F-P2-2/en | 1/3 | 3/3 | 0/3 | – | 2/3 | 3/3 | 3/3 |
 | ST-BEAM/F/F-P2-2/ja | 3/3 | 3/3 | 0/3 | 0/3 | 3/3 | 3/3 | 3/3 |
+| ST-BEAM/M/M-P1-1/en | 1/3 | 3/3 | 0/3 | – | 0/3 | 3/3 | 3/3 |
 | ST-BEAM/M/M-P1-1/ja | 0/3 | 3/3 | 0/3 | 0/3 | 0/3 | 3/3 | 3/3 |
+| ST-BEAM/M/M-P1-2/en | 1/3 | 3/3 | 0/3 | – | 1/3 | 3/3 | 3/3 |
 | ST-BEAM/M/M-P1-2/ja | 0/3 | 3/3 | 0/3 | 0/3 | 0/3 | 3/3 | 3/3 |
+| ST-BEAM/M/M-P2-1/en | 1/3 | 3/3 | 1/3 | – | 0/3 | 3/3 | 3/3 |
 | ST-BEAM/M/M-P2-1/ja | 2/3 | 3/3 | 0/3 | 1/3 | 1/3 | 3/3 | 3/3 |
+| ST-BEAM/M/M-P2-2/en | 0/3 | 3/3 | 0/3 | – | 0/3 | 3/3 | 3/3 |
 | ST-BEAM/M/M-P2-2/ja | 0/3 | 1/3 | 0/3 | 0/3 | 1/3 | 3/3 | 3/3 |
 
 
